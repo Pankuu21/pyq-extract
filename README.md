@@ -23,19 +23,18 @@ pyq_extract/
 ## Prerequisites
 
 1. **Python 3.10+**
-2. **[Ollama](https://ollama.com/download)** installed and running
-3. Two models (see below)
+2. Access to **Ollama** with these models (local install **or** a shared server):
 
-| Role | Model | Size (approx) | Example endpoint |
-|------|--------|---------------|------------------|
-| Vision OCR | `frob/unlimited-ocr:q8_0` | ~4 GB | `http://127.0.0.1:11434` |
-| Text extract | `qwen3:8b` (or similar) | varies | `http://127.0.0.1:11434` |
+| Role | Model | Size (approx) |
+|------|--------|---------------|
+| Vision OCR | `frob/unlimited-ocr:q8_0` | ~4 GB |
+| Text extract | `qwen3:8b` (or similar) | varies |
 
-If both models run on the same Ollama instance (default `:11434`), use that URL for both scripts.
+You can either **download models on your machine** (Option A) or **point the scripts at a team Ollama server** (Option B).
 
-## Download Unlimited-OCR
+---
 
-This repo uses Unlimited-OCR through **Ollama** (easiest path for local PYQ OCR).
+## Option A — Download Unlimited-OCR on your machine
 
 ### 1) Install Ollama
 
@@ -46,24 +45,23 @@ This repo uses Unlimited-OCR through **Ollama** (easiest path for local PYQ OCR)
 curl -fsSL https://ollama.com/install.sh | sh
 ```
 
-Start the server if it is not already running:
+Start the server:
 
 ```bash
 ollama serve
 # default API: http://127.0.0.1:11434
 ```
 
-### 2) Pull Unlimited-OCR
+### 2) Pull Unlimited-OCR + text model
 
 Model page: https://ollama.com/frob/unlimited-ocr  
 
-Recommended quant for this pipeline (**~4 GB**):
-
 ```bash
-ollama pull frob/unlimited-ocr:q8_0
+ollama pull frob/unlimited-ocr:q8_0   # recommended (~4 GB)
+ollama pull qwen3:8b
 ```
 
-Optional higher-precision tag (much larger):
+Optional larger OCR tag:
 
 ```bash
 ollama pull frob/unlimited-ocr:f16
@@ -72,26 +70,75 @@ ollama pull frob/unlimited-ocr:f16
 Verify:
 
 ```bash
-ollama list | grep unlimited-ocr
-ollama run frob/unlimited-ocr:q8_0
-# then attach an image in the Ollama CLI, or use ocr_pdf.py below
+ollama list | grep -E 'unlimited-ocr|qwen3'
+curl -s http://127.0.0.1:11434/api/tags | head
 ```
 
-### 3) Pull the text model (for question extraction)
+### 3) Run against localhost
 
 ```bash
-ollama pull qwen3:8b
+python ocr_pdf.py paper.pdf --out-dir output --pages 1-3 \
+  --base-url http://127.0.0.1:11434 \
+  --model frob/unlimited-ocr:q8_0
+
+python extract_questions.py \
+  --ocr output/pages_1-3.txt \
+  --base-url http://127.0.0.1:11434 \
+  --model qwen3:8b \
+  --out output/questions.json
 ```
 
-### Official Unlimited-OCR sources (optional)
+---
 
+## Option B — Use a shared Ollama server (no local GPU)
+
+If Unlimited-OCR and the text model are already on a team GPU box, **you do not need to pull models locally**. Only Python + this repo + network access to the server.
+
+### 1) Confirm the server has the models
+
+Ask the host admin, or from your machine:
+
+```bash
+curl -s http://SERVER_IP:11434/api/tags | head
+```
+
+The server should already have run:
+
+```bash
+# on the Ollama host (admin once)
+ollama pull frob/unlimited-ocr:q8_0
+ollama pull qwen3:8b
+OLLAMA_HOST=0.0.0.0:11434 ollama serve
+```
+
+### 2) Point scripts at the server
+
+```bash
+python ocr_pdf.py paper.pdf --out-dir output --pages 1-3 \
+  --base-url http://SERVER_IP:11434 \
+  --model frob/unlimited-ocr:q8_0
+
+python extract_questions.py \
+  --ocr output/pages_1-3.txt \
+  --base-url http://SERVER_IP:11434 \
+  --model qwen3:8b \
+  --out output/questions.json
+```
+
+Replace `SERVER_IP` with your lab host (e.g. `10.129.6.47`). You must be on VPN/LAN so that port is reachable.
+
+---
+
+## Official Unlimited-OCR sources (optional)
+
+These are alternatives (vLLM / SGLang / HF). **This repo uses the Ollama path above.**
+
+- Ollama model: https://ollama.com/frob/unlimited-ocr  
 - GitHub (Baidu): https://github.com/baidu/Unlimited-OCR  
 - Hugging Face: https://huggingface.co/baidu/Unlimited-OCR  
 - ModelScope: https://modelscope.cn/models/PaddlePaddle/Unlimited-OCR  
 
-Those are for vLLM / SGLang / custom stacks. **This project expects the Ollama model** `frob/unlimited-ocr:q8_0` via `--base-url` / `--model` on `ocr_pdf.py`.
-
-## Setup
+## Python setup
 
 ```bash
 cd pyq_extract
@@ -100,7 +147,7 @@ source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-## Usage
+## Usage (summary)
 
 ### 1) OCR a PYQ PDF
 
@@ -111,7 +158,7 @@ python ocr_pdf.py /path/to/paper.pdf --out-dir output --pages 1-3
 Writes `output/pages_1-3.txt`, per-page `.txt`, and `ocr_meta.json`.
 
 Options:
-- `--base-url http://127.0.0.1:11441`
+- `--base-url http://127.0.0.1:11434` (or remote server)
 - `--model frob/unlimited-ocr:q8_0`
 - `--save-png` (keep rendered page images)
 - `--pages 1-3` or `1,2,5` (default: all pages)
@@ -121,7 +168,7 @@ Options:
 ```bash
 python extract_questions.py \
   --ocr output/pages_1-3.txt \
-  --base-url http://127.0.0.1:11440 \
+  --base-url http://127.0.0.1:11434 \
   --model qwen3:8b \
   --out output/questions.json
 ```
@@ -167,4 +214,4 @@ python extract_questions.py --ocr samples/pages_sample.txt --out output/question
 
 - Keep language as in the paper; the prompt asks the model not to invent questions.
 - Sub-parts `(a)/(b)/(c)` are expanded into separate items for analysis.
-- For shared GPU hosts, pass the remote Ollama URL via `--base-url`.
+- Same `--base-url` works for local Ollama or a shared server.
