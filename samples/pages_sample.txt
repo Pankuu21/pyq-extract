@@ -1,0 +1,46 @@
+============================================================
+PAGE 1
+============================================================
+Do not use any characters, punctuation or symbols that can be extracted.
+text [152, 111, 471, 136]No. of Printed Pages : 3
+title [606, 105, 837, 134]BEGC-101
+title [169, 172, 828, 202]B. A. (HONOURS) ENGLISH (BAEGH)
+title [293, 221, 705, 246]Term-End Examination
+title [361, 269, 637, 295]December, 2024
+title [180, 323, 816, 347]BEGC-101 : INDIAN CLASSICAL LITERATURE
+text [162, 379, 363, 401]Time: 3 Hours
+text [536, 380, 842, 402]Maximum Marks : 100
+text [153, 429, 846, 579]Note : There are two Sections A and B. Section A is compulsory and has internal choice. Answer any four questions from Section B. All questions carry equal marks.
+title [421, 615, 576, 637]Section-A
+text [153, 653, 846, 713]Note : Answer any two questions in about 200-250 words each. \(2 \times 10 = 20\)
+text [154, 751, 844, 812]1. (a) Differentiate between Sanskrit drama and Tamil poetics.
+text [202, 835, 845, 895](b) Discuss love as a theme in any two plays prescribed in your course.
+footer [152, 924, 396, 945]C-2165/BEGC-101
+footer [752, 926, 839, 944]P. T. O.
+
+============================================================
+PAGE 2
+============================================================
+Do not use any characters for stylistic lines.
+header [451, 51, 501, 73][2]
+header [717, 52, 840, 70]BEGC-101
+text [202, 92, 844, 194](c) Comment on the significance of the Sutradhar in any of the prescribed four plays.
+text [203, 220, 845, 323](d) Comment on any two playwrights from amongst Kalidasa, Vyas, Sudraka and Ilango Adikal.
+title [421, 348, 578, 371]Section-B
+text [153, 399, 847, 460]Note: Answer any four question in about 350-400 words each. \(4 \times 20 = 80\)
+text [151, 504, 844, 568]2. Write a note on the Natyashastra giving examples from the plays in your course.
+text [152, 599, 843, 662]3. Examine the manner in which gender issues in Abhijnana Shakuntala can be raised.
+text [151, 695, 844, 758]4. How does the Mahabharata differ from western classical epics? Give examples.
+text [152, 790, 845, 891]5. Examine the significance of the manner in which the Pandavas leave for the forest. Give suitable examples from the text.
+footer [153, 923, 396, 945]C-2165/BEGC-101
+
+============================================================
+PAGE 3
+============================================================
+Do not use any punctuation or symbols that do not exist in the source image.
+title [452, 52, 502, 73][3]
+text [152, 92, 844, 154]6. Would it be right to call Mrichchhakatika a play of hope? Discuss.
+text [153, 180, 845, 242]7. Examine Sakaca as an important character in Mrichchhakatika. Give examples from the text.
+text [153, 269, 844, 330]8. Write a note on the immortalised characters in Cilappatikaram.
+footer [406, 879, 593, 896]× × × × × × ×
+footer [154, 923, 398, 945]C-2165/BEGC-101

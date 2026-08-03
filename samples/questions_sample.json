@@ -1,0 +1,101 @@
+[
+  {
+    "question_text": "Differentiate between Sanskrit drama and Tamil poetics.",
+    "question_type": "LONG",
+    "bloom": "analyze",
+    "marks": 10,
+    "topic": "1(a)",
+    "options": [],
+    "reference_answer": ""
+  },
+  {
+    "question_text": "Discuss love as a theme in any two plays prescribed in your course.",
+    "question_type": "LONG",
+    "bloom": "understand",
+    "marks": 10,
+    "topic": "1(b)",
+    "options": [],
+    "reference_answer": ""
+  },
+  {
+    "question_text": "Comment on the significance of the Sutradhar in any of the prescribed four plays.",
+    "question_type": "LONG",
+    "bloom": "analyze",
+    "marks": 10,
+    "topic": "1(c)",
+    "options": [],
+    "reference_answer": ""
+  },
+  {
+    "question_text": "Comment on any two playwrights from amongst Kalidasa, Vyas, Sudraka and Ilango Adikal.",
+    "question_type": "LONG",
+    "bloom": "analyze",
+    "marks": 10,
+    "topic": "1(d)",
+    "options": [],
+    "reference_answer": ""
+  },
+  {
+    "question_text": "Write a note on the Natyashastra giving examples from the plays in your course.",
+    "question_type": "LONG",
+    "bloom": "analyze",
+    "marks": 20,
+    "topic": "2",
+    "options": [],
+    "reference_answer": ""
+  },
+  {
+    "question_text": "Examine the manner in which gender issues in Abhijnana Shakuntala can be raised.",
+    "question_type": "LONG",
+    "bloom": "analyze",
+    "marks": 20,
+    "topic": "3",
+    "options": [],
+    "reference_answer": ""
+  },
+  {
+    "question_text": "How does the Mahabharata differ from western classical epics? Give examples.",
+    "question_type": "LONG",
+    "bloom": "analyze",
+    "marks": 20,
+    "topic": "4",
+    "options": [],
+    "reference_answer": ""
+  },
+  {
+    "question_text": "Examine the significance of the manner in which the Pandavas leave for the forest. Give suitable examples from the text.",
+    "question_type": "LONG",
+    "bloom": "analyze",
+    "marks": 20,
+    "topic": "5",
+    "options": [],
+    "reference_answer": ""
+  },
+  {
+    "question_text": "Would it be right to call Mrichchhakatika a play of hope? Discuss.",
+    "question_type": "LONG",
+    "bloom": "evaluate",
+    "marks": 20,
+    "topic": "6",
+    "options": [],
+    "reference_answer": ""
+  },
+  {
+    "question_text": "Examine Sakaca as an important character in Mrichchhakatika. Give examples from the text.",
+    "question_type": "LONG",
+    "bloom": "analyze",
+    "marks": 20,
+    "topic": "7",
+    "options": [],
+    "reference_answer": ""
+  },
+  {
+    "question_text": "Write a note on the immortalised characters in Cilappatikaram.",
+    "question_type": "LONG",
+    "bloom": "analyze",
+    "marks": 20,
+    "topic": "8",
+    "options": [],
+    "reference_answer": ""
+  }
+]
