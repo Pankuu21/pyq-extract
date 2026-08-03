@@ -23,18 +23,73 @@ pyq_extract/
 ## Prerequisites
 
 1. **Python 3.10+**
-2. **Ollama** with two models:
-   | Role | Model | Example endpoint |
-   |------|--------|------------------|
-   | Vision OCR | `frob/unlimited-ocr:q8_0` | `http://127.0.0.1:11441` |
-   | Text extract | `qwen3:8b` (or similar) | `http://127.0.0.1:11440` |
+2. **[Ollama](https://ollama.com/download)** installed and running
+3. Two models (see below)
+
+| Role | Model | Size (approx) | Example endpoint |
+|------|--------|---------------|------------------|
+| Vision OCR | `frob/unlimited-ocr:q8_0` | ~4 GB | `http://127.0.0.1:11434` |
+| Text extract | `qwen3:8b` (or similar) | varies | `http://127.0.0.1:11434` |
+
+If both models run on the same Ollama instance (default `:11434`), use that URL for both scripts.
+
+## Download Unlimited-OCR
+
+This repo uses Unlimited-OCR through **Ollama** (easiest path for local PYQ OCR).
+
+### 1) Install Ollama
+
+- Download: https://ollama.com/download  
+- Or Linux:
+
+```bash
+curl -fsSL https://ollama.com/install.sh | sh
+```
+
+Start the server if it is not already running:
+
+```bash
+ollama serve
+# default API: http://127.0.0.1:11434
+```
+
+### 2) Pull Unlimited-OCR
+
+Model page: https://ollama.com/frob/unlimited-ocr  
+
+Recommended quant for this pipeline (**~4 GB**):
 
 ```bash
 ollama pull frob/unlimited-ocr:q8_0
+```
+
+Optional higher-precision tag (much larger):
+
+```bash
+ollama pull frob/unlimited-ocr:f16
+```
+
+Verify:
+
+```bash
+ollama list | grep unlimited-ocr
+ollama run frob/unlimited-ocr:q8_0
+# then attach an image in the Ollama CLI, or use ocr_pdf.py below
+```
+
+### 3) Pull the text model (for question extraction)
+
+```bash
 ollama pull qwen3:8b
 ```
 
-If both models run on the same Ollama instance (default `:11434`), use that URL for both scripts.
+### Official Unlimited-OCR sources (optional)
+
+- GitHub (Baidu): https://github.com/baidu/Unlimited-OCR  
+- Hugging Face: https://huggingface.co/baidu/Unlimited-OCR  
+- ModelScope: https://modelscope.cn/models/PaddlePaddle/Unlimited-OCR  
+
+Those are for vLLM / SGLang / custom stacks. **This project expects the Ollama model** `frob/unlimited-ocr:q8_0` via `--base-url` / `--model` on `ocr_pdf.py`.
 
 ## Setup
 
