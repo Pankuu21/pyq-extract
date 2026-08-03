@@ -25,14 +25,14 @@ pyq_extract/
 1. **Python 3.10+**
 2. Access to **Ollama** with these models (local install **or** the shared lab server):
 
-| Role | Model | This lab’s endpoint |
-|------|--------|---------------------|
-| Vision OCR | `frob/unlimited-ocr:q8_0` | `http://127.0.0.1:11441` |
-| Text extract | `qwen3:8b` | `http://127.0.0.1:11440` |
+| Role | Model | Lab endpoint (from your PC) |
+|------|--------|-----------------------------|
+| Vision OCR | `frob/unlimited-ocr:q8_0` | `http://10.129.6.47:11441` |
+| Text extract | `qwen3:8b` | `http://10.129.6.47:11440` |
 
-**Host:** `surkasha` (`10.129.6.47`) — two separate Ollama processes (OCR vs text).
+**Host:** `surkasha` (`10.129.6.47`) — two Ollama processes (OCR vs text), reachable on the LAN/VPN.
 
-You can either **download models on your machine** (Option A) or **use the lab Ollama servers** (Option B).
+You can either **download models on your machine** (Option A) or **use the lab servers from your PC** (Option B).
 
 ---
 
@@ -85,37 +85,34 @@ python extract_questions.py \
 
 ---
 
-## Option B — Use this lab’s Ollama servers (surkasha)
+## Option B — Use the lab Ollama servers from your PC
 
-Models are already pulled on **surkasha** (`10.129.6.47`). SSH onto the machine (or run from there), then use these URLs — **OCR and text are different ports**:
+No local GPU or model download needed. Be on the same LAN/VPN as `10.129.6.47`, then:
 
-| Role | URL | Model |
-|------|-----|--------|
-| Unlimited-OCR | `http://127.0.0.1:11441` | `frob/unlimited-ocr:q8_0` |
-| Question extract | `http://127.0.0.1:11440` | `qwen3:8b` |
+```bash
+# Health check from your laptop
+curl -s http://10.129.6.47:11441/api/tags | head   # Unlimited-OCR
+curl -s http://10.129.6.47:11440/api/tags | head   # text LLM (includes qwen3:8b)
+```
 
 ```bash
 # 1) OCR pages
 python ocr_pdf.py paper.pdf --out-dir output --pages 1-3 \
-  --base-url http://127.0.0.1:11441 \
+  --base-url http://10.129.6.47:11441 \
   --model frob/unlimited-ocr:q8_0
 
 # 2) Extract structured questions
 python extract_questions.py \
   --ocr output/pages_1-3.txt \
-  --base-url http://127.0.0.1:11440 \
+  --base-url http://10.129.6.47:11440 \
   --model qwen3:8b \
   --out output/questions.json
 ```
 
-Quick health check on the server:
-
-```bash
-curl -s http://127.0.0.1:11441/api/tags | head   # Unlimited-OCR instance
-curl -s http://127.0.0.1:11440/api/tags | head   # text LLM instance
-```
-
-> These Ollama ports currently listen on **localhost only**. Use them after SSH to `surkasha`, or ask admin to bind `0.0.0.0` if you need LAN access from another machine.
+| Role | URL | Model |
+|------|-----|--------|
+| Unlimited-OCR | `http://10.129.6.47:11441` | `frob/unlimited-ocr:q8_0` |
+| Question extract | `http://10.129.6.47:11440` | `qwen3:8b` |
 
 ---
 
@@ -143,14 +140,14 @@ pip install -r requirements.txt
 
 ```bash
 python ocr_pdf.py /path/to/paper.pdf --out-dir output --pages 1-3 \
-  --base-url http://127.0.0.1:11441 \
+  --base-url http://10.129.6.47:11441 \
   --model frob/unlimited-ocr:q8_0
 ```
 
 Writes `output/pages_1-3.txt`, per-page `.txt`, and `ocr_meta.json`.
 
 Options:
-- `--base-url` — lab OCR: `http://127.0.0.1:11441`
+- `--base-url http://10.129.6.47:11441`
 - `--model frob/unlimited-ocr:q8_0`
 - `--save-png` (keep rendered page images)
 - `--pages 1-3` or `1,2,5` (default: all pages)
@@ -160,7 +157,7 @@ Options:
 ```bash
 python extract_questions.py \
   --ocr output/pages_1-3.txt \
-  --base-url http://127.0.0.1:11440 \
+  --base-url http://10.129.6.47:11440 \
   --model qwen3:8b \
   --out output/questions.json
 ```
@@ -199,7 +196,7 @@ python clean_ocr.py output/page_01.txt
 ```bash
 python extract_questions.py \
   --ocr samples/pages_sample.txt \
-  --base-url http://127.0.0.1:11440 \
+  --base-url http://10.129.6.47:11440 \
   --model qwen3:8b \
   --out output/questions.json
 ```
@@ -210,4 +207,4 @@ python extract_questions.py \
 
 - Keep language as in the paper; the prompt asks the model not to invent questions.
 - Sub-parts `(a)/(b)/(c)` are expanded into separate items for analysis.
-- On this lab: **OCR = `:11441`**, **extract = `:11440`** (not the same port).
+- Lab: **OCR = `10.129.6.47:11441`**, **extract = `10.129.6.47:11440`**.
