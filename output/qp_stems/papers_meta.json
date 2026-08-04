@@ -1,0 +1,152 @@
+[
+  {
+    "file": "BEGC-101_DEC24.pdf",
+    "path": "/home/pankaj/code/bharatgen-ibm-yojaka-llm-board/qgen_project/BharatGen/BA ENGLISH/BEGC 101_ Indian Classical Literature/QP/BEGC-101_DEC24.pdf",
+    "course": "BEGC-101",
+    "lang": "EN",
+    "decode": "english",
+    "chars_text": 1931,
+    "n_stems": 11,
+    "pages": 3
+  },
+  {
+    "file": "BEGC-101_DEC25.pdf",
+    "path": "/home/pankaj/code/bharatgen-ibm-yojaka-llm-board/qgen_project/BharatGen/BA ENGLISH/BEGC 101_ Indian Classical Literature/QP/BEGC-101_DEC25.pdf",
+    "course": "BEGC-101",
+    "lang": "EN",
+    "decode": "english",
+    "chars_text": 3426,
+    "n_stems": 16,
+    "pages": 5
+  },
+  {
+    "file": "BEGC-101_JUNE25.pdf",
+    "path": "/home/pankaj/code/bharatgen-ibm-yojaka-llm-board/qgen_project/BharatGen/BA ENGLISH/BEGC 101_ Indian Classical Literature/QP/BEGC-101_JUNE25.pdf",
+    "course": "BEGC-101",
+    "lang": "EN",
+    "decode": "english",
+    "chars_text": 3536,
+    "n_stems": 16,
+    "pages": 5
+  },
+  {
+    "file": "BEGC-102_DEC24.pdf",
+    "path": "/home/pankaj/code/bharatgen-ibm-yojaka-llm-board/qgen_project/BharatGen/BA ENGLISH/BEGC 102_ European Classical Literature/QP/BEGC-102_DEC24.pdf",
+    "course": "BEGC-102",
+    "lang": "EN",
+    "decode": "english",
+    "chars_text": 2508,
+    "n_stems": 17,
+    "pages": 4
+  },
+  {
+    "file": "BEGC-102_DEC25.pdf",
+    "path": "/home/pankaj/code/bharatgen-ibm-yojaka-llm-board/qgen_project/BharatGen/BA ENGLISH/BEGC 102_ European Classical Literature/QP/BEGC-102_DEC25.pdf",
+    "course": "BEGC-102",
+    "lang": "EN",
+    "decode": "english",
+    "chars_text": 3522,
+    "n_stems": 14,
+    "pages": 5
+  },
+  {
+    "file": "BEGC-102_JUNE25.pdf",
+    "path": "/home/pankaj/code/bharatgen-ibm-yojaka-llm-board/qgen_project/BharatGen/BA ENGLISH/BEGC 102_ European Classical Literature/QP/BEGC-102_JUNE25.pdf",
+    "course": "BEGC-102",
+    "lang": "EN",
+    "decode": "english",
+    "chars_text": 2586,
+    "n_stems": 16,
+    "pages": 4
+  },
+  {
+    "file": "BEGC-103_DEC24.pdf",
+    "path": "/home/pankaj/code/bharatgen-ibm-yojaka-llm-board/qgen_project/BharatGen/BA ENGLISH/BEGC 103_ Indian Writing in English/QP/BEGC-103_DEC24.pdf",
+    "course": "BEGC-103",
+    "lang": "EN",
+    "decode": "english",
+    "chars_text": 3493,
+    "n_stems": 14,
+    "pages": 5
+  },
+  {
+    "file": "BEGC-103_DEC25.pdf",
+    "path": "/home/pankaj/code/bharatgen-ibm-yojaka-llm-board/qgen_project/BharatGen/BA ENGLISH/BEGC 103_ Indian Writing in English/QP/BEGC-103_DEC25.pdf",
+    "course": "BEGC-103",
+    "lang": "EN",
+    "decode": "english",
+    "chars_text": 3106,
+    "n_stems": 14,
+    "pages": 5
+  },
+  {
+    "file": "BEGC-103_JUNE25.pdf",
+    "path": "/home/pankaj/code/bharatgen-ibm-yojaka-llm-board/qgen_project/BharatGen/BA ENGLISH/BEGC 103_ Indian Writing in English/QP/BEGC-103_JUNE25.pdf",
+    "course": "BEGC-103",
+    "lang": "EN",
+    "decode": "english",
+    "chars_text": 2865,
+    "n_stems": 14,
+    "pages": 4
+  },
+  {
+    "file": "BEGC-104_DEC24.pdf",
+    "path": "/home/pankaj/code/bharatgen-ibm-yojaka-llm-board/qgen_project/BharatGen/BA ENGLISH/BEGC 104_ British Poetry and Drama_ 14th - 17th Centuries/QP/BEGC-104_DEC24.pdf",
+    "course": "BEGC-104",
+    "lang": "EN",
+    "decode": "english",
+    "chars_text": 2522,
+    "n_stems": 13,
+    "pages": 4
+  },
+  {
+    "file": "BEGC-104_DEC25.pdf",
+    "path": "/home/pankaj/code/bharatgen-ibm-yojaka-llm-board/qgen_project/BharatGen/BA ENGLISH/BEGC 104_ British Poetry and Drama_ 14th - 17th Centuries/QP/BEGC-104_DEC25.pdf",
+    "course": "BEGC-104",
+    "lang": "EN",
+    "decode": "english",
+    "chars_text": 2638,
+    "n_stems": 17,
+    "pages": 4
+  },
+  {
+    "file": "BEGC-104_JUNE25.pdf",
+    "path": "/home/pankaj/code/bharatgen-ibm-yojaka-llm-board/qgen_project/BharatGen/BA ENGLISH/BEGC 104_ British Poetry and Drama_ 14th - 17th Centuries/QP/BEGC-104_JUNE25.pdf",
+    "course": "BEGC-104",
+    "lang": "EN",
+    "decode": "english",
+    "chars_text": 2658,
+    "n_stems": 14,
+    "pages": 4
+  },
+  {
+    "file": "BEGC-105_DEC24.pdf",
+    "path": "/home/pankaj/code/bharatgen-ibm-yojaka-llm-board/qgen_project/BharatGen/BA ENGLISH/BEGC 105_ American Literature/QP/BEGC-105_DEC24.pdf",
+    "course": "BEGC-105",
+    "lang": "EN",
+    "decode": "english",
+    "chars_text": 2646,
+    "n_stems": 12,
+    "pages": 4
+  },
+  {
+    "file": "BEGC-105_DEC25.pdf",
+    "path": "/home/pankaj/code/bharatgen-ibm-yojaka-llm-board/qgen_project/BharatGen/BA ENGLISH/BEGC 105_ American Literature/QP/BEGC-105_DEC25.pdf",
+    "course": "BEGC-105",
+    "lang": "EN",
+    "decode": "english",
+    "chars_text": 2531,
+    "n_stems": 13,
+    "pages": 4
+  },
+  {
+    "file": "BEGC-105_JUNE25.pdf",
+    "path": "/home/pankaj/code/bharatgen-ibm-yojaka-llm-board/qgen_project/BharatGen/BA ENGLISH/BEGC 105_ American Literature/QP/BEGC-105_JUNE25.pdf",
+    "course": "BEGC-105",
+    "lang": "EN",
+    "decode": "english",
+    "chars_text": 2866,
+    "n_stems": 13,
+    "pages": 4
+  }
+]

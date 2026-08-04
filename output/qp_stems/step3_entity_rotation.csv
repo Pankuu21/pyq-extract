@@ -1,0 +1,6 @@
+course,from,to,overlap,jaccard,reuse_pct_in_to,new_in_to,n_from,n_to
+BEGC-101,DEC24,DEC25,0,0.0,0.0,16,11,16
+BEGC-102,DEC24,DEC25,1,0.036,7.1,13,15,14
+BEGC-103,DEC24,DEC25,0,0.0,0.0,14,14,14
+BEGC-104,DEC24,DEC25,0,0.0,0.0,16,13,16
+BEGC-105,DEC24,DEC25,0,0.0,0.0,13,11,13
